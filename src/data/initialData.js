@@ -6,7 +6,7 @@ export const STORAGE_KEYS = {
 };
 
 export const defaultProfile = {
-  fullName: 'Raka Pratama',
+  fullName: 'Muh Muhshiy Dahadi',
   roleTitle: 'Aspiring Full-Stack Engineer & Tech Explorer',
   heroDescription:
     'Merancang perjalanan pengembangan diri dari fondasi awal hingga mencapai puncak karier profesional di industri teknologi dengan strategi yang terukur.',

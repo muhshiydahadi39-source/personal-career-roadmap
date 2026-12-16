@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   STORAGE_KEYS,
   defaultProfile,
@@ -21,6 +21,12 @@ export default function App() {
   const [stages, setStages] = useLocalStorage(STORAGE_KEYS.STAGES, defaultRoadmapStages);
   const [goals, setGoals] = useLocalStorage(STORAGE_KEYS.GOALS, defaultGoals);
   const [courses, setCourses] = useLocalStorage(STORAGE_KEYS.COURSES, defaultCourses);
+
+  useEffect(() => {
+    if (profile?.fullName === 'Raka Pratama') {
+      setProfile((prev) => ({ ...prev, fullName: 'Muh Muhshiy Dahadi' }));
+    }
+  }, [profile?.fullName, setProfile]);
 
   const stats = useMemo(() => {
     const totalStages = stages.length;
