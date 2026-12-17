@@ -110,7 +110,7 @@ export default function HeroSection({ profile, stats }) {
               className="ghost-btn px-5 py-3.5 text-sm sm:text-base"
             >
               <Compass className="h-4 w-4 text-[#5b8ef7]" />
-              <span>Profil &amp; Visi Misi</span>
+              <span>About Me</span>
             </button>
           </div>
 
@@ -234,7 +234,7 @@ export default function HeroSection({ profile, stats }) {
               <div className="mt-1 flex items-center gap-2">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
                 <span className="font-mono text-xs font-medium text-blue-100">
-                  ON TRACK • {stats.totalCoursesCompleted} COURSES
+                  ON TRACK • {stats.completedGoals}/{stats.totalGoals} GOALS
                 </span>
               </div>
             </motion.div>

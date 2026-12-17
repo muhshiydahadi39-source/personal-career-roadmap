@@ -7,7 +7,6 @@ const NAV_ITEMS = [
   { id: 'about', label: 'About Me' },
   { id: 'roadmap', label: 'My Roadmap' },
   { id: 'goals', label: 'Goals' },
-  { id: 'achievements', label: 'Achievements' },
   { id: 'contact', label: 'Contact' },
 ];
 

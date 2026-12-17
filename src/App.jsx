@@ -1,10 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import {
   STORAGE_KEYS,
   defaultProfile,
   defaultRoadmapStages,
   defaultGoals,
-  defaultCourses,
 } from './data/initialData';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import SpaceBackground from './components/SpaceBackground';
@@ -13,20 +12,12 @@ import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
 import RoadmapSection from './components/RoadmapSection';
 import GoalsSection from './components/GoalsSection';
-import AchievementsSection from './components/AchievementsSection';
 import ContactSection from './components/ContactSection';
 
 export default function App() {
   const [profile, setProfile] = useLocalStorage(STORAGE_KEYS.PROFILE, defaultProfile);
   const [stages, setStages] = useLocalStorage(STORAGE_KEYS.STAGES, defaultRoadmapStages);
   const [goals, setGoals] = useLocalStorage(STORAGE_KEYS.GOALS, defaultGoals);
-  const [courses, setCourses] = useLocalStorage(STORAGE_KEYS.COURSES, defaultCourses);
-
-  useEffect(() => {
-    if (profile?.fullName === 'Raka Pratama') {
-      setProfile((prev) => ({ ...prev, fullName: 'Muh Muhshiy Dahadi' }));
-    }
-  }, [profile?.fullName, setProfile]);
 
   const stats = useMemo(() => {
     const totalStages = stages.length;
@@ -50,8 +41,6 @@ export default function App() {
     const totalGoals = goals.length;
     const completedGoals = goals.filter((g) => g.completed).length;
 
-    const totalCoursesCompleted = courses.filter((c) => c.completed).length;
-
     const inProgressIdx = stages.findIndex((s) => s.status === 'In Progress');
     const firstPendingIdx = stages.findIndex((s) => s.status !== 'Completed');
     const activeIdx =
@@ -73,10 +62,9 @@ export default function App() {
       totalSkillsLearned,
       totalGoals,
       completedGoals,
-      totalCoursesCompleted,
       currentStageNumber,
     };
-  }, [stages, goals, courses]);
+  }, [stages, goals]);
 
   const handleUpdateContact = (nextContact) => {
     setProfile((prev) => ({ ...prev, contact: nextContact }));
@@ -86,7 +74,6 @@ export default function App() {
     setProfile(defaultProfile);
     setStages(defaultRoadmapStages);
     setGoals(defaultGoals);
-    setCourses(defaultCourses);
   };
 
   return (
@@ -99,12 +86,6 @@ export default function App() {
         <AboutSection profile={profile} onUpdateProfile={setProfile} />
         <RoadmapSection stages={stages} onUpdateStages={setStages} />
         <GoalsSection goals={goals} onUpdateGoals={setGoals} />
-        <AchievementsSection
-          stats={stats}
-          stages={stages}
-          courses={courses}
-          onUpdateCourses={setCourses}
-        />
         <ContactSection
           profile={profile}
           onUpdateContact={handleUpdateContact}
